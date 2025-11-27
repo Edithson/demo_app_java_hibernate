@@ -1,0 +1,82 @@
+// src/main/java/com/hibernate/Main.java
+
+package com.hibernate;
+
+import com.hibernate.dao.UserDao;
+import com.hibernate.entities.UserEntity;
+import com.hibernate.util.HibernateUtil;
+import java.util.List;
+import java.util.Optional;
+
+public class Main {
+    
+    public static void main(String[] args) {
+        
+        UserDao userDao = new UserDao();
+        UserEntity createdUser = null; // Utilisé pour stocker l'utilisateur créé
+        
+        System.out.println("=== DÉMONSTRATION CRUD COMMENCÉE ===");
+
+        try {
+            
+            // --- C: CREATE (Créer) ---
+            System.out.println("\n[C] Création de 3 utilisateurs...");
+            
+            UserEntity user1 = new UserEntity("johndoe_1", "pass123", "john.doe.1@example.com");
+            userDao.save(user1);
+            createdUser = user1; // On garde une référence à celui-ci
+            
+            userDao.save(new UserEntity("alice", "alicepass", "alice@example.com"));
+            userDao.save(new UserEntity("bob", "bobpass", "bob@example.com"));
+            
+            System.out.println("   -> Utilisateur créé (ID: " + createdUser.getId() + ")");
+
+
+            // --- R: READ ALL (Lire tout) ---
+            System.out.println("\n[R] Lecture de TOUS les utilisateurs enregistrés :");
+            List<UserEntity> allUsers = userDao.findAll();
+            if (allUsers.isEmpty()) {
+                System.out.println("   -> Aucune donnée trouvée.");
+            } else {
+                allUsers.forEach(user -> System.out.println("   -> " + user));
+            }
+
+
+            // --- U: UPDATE (Mettre à jour) ---
+            System.out.println("\n[U] Mise à jour de l'utilisateur " + createdUser.getUsername() + "...");
+            
+            String oldUsername = createdUser.getUsername();
+            createdUser.setPassword("new_secure_password");
+            createdUser.setUsername("johndoe_updated");
+            userDao.update(createdUser);
+
+            // Vérification de la mise à jour (READ)
+            Optional<UserEntity> updatedUser = userDao.findById(createdUser.getId());
+            if (updatedUser.isPresent()) {
+                System.out.println("   -> Ancien nom : " + oldUsername);
+                System.out.println("   -> Nouveau nom : " + updatedUser.get().getUsername());
+                System.out.println("   -> Updated_at a été mis à jour.");
+            }
+
+
+            // --- D: DELETE (Supprimer) ---
+            System.out.println("\n[D] Suppression de l'utilisateur mis à jour...");
+            userDao.delete(createdUser.getId());
+
+            // Vérification de la suppression (READ)
+            Optional<UserEntity> deletedCheck = userDao.findById(createdUser.getId());
+            if (deletedCheck.isEmpty()) {
+                System.out.println("   -> Vérification : L'utilisateur n'existe plus en base.");
+            }
+
+
+        } catch (Exception e) {
+            System.err.println("❌ Une erreur irrécupérable est survenue lors du CRUD.");
+            e.printStackTrace();
+        } finally {
+            // 5. Fermer la SessionFactory à la fin
+            HibernateUtil.shutdown();
+            System.out.println("\n=== DÉMONSTRATION CRUD TERMINÉE ===");
+        }
+    }
+}

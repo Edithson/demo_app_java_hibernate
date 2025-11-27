@@ -1,0 +1,54 @@
+# ---------------------------------------------------
+# Maven
+# ---------------------------------------------------
+# Exclut le dossier de compilation et d'artefacts
+/target/
+
+# Exclut l'archive JAR générée
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+
+# Fichiers de log produits par SLF4J
+*.log
+
+# Fichiers de dépendances Maven (si non gérées par la BDD)
+/lib/
+/repo/
+
+# ---------------------------------------------------
+# Configuration et Données Locales
+# ---------------------------------------------------
+# Fichiers de configuration IDE
+# Exclut les fichiers/dossiers spécifiques aux IDE majeurs
+.idea/
+*.iml
+*.iws
+*.ipr
+/out/
+.vscode/
+
+# Fichiers et dossiers générés par le système
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------
+# Hibernate / Base de Données
+# ---------------------------------------------------
+# Fichiers de données temporaires ou bases de données intégrées
+*.db
+*.sqlite
+/data/
+
+# ---------------------------------------------------
+# Fichiers de Configuration utilisateur (Ne pas partager les secrets)
+# ---------------------------------------------------
+# Si vous aviez un fichier .properties avec des mots de passe
+# Exclut les fichiers contenant des identifiants sensibles non versionnés
+# Ex: votre fichier de configuration de base de données locale si ce n'est pas le modèle
+# hibernate.cfg.xml NE doit PAS être ignoré s'il est utilisé comme modèle de configuration !
+# Si vous utilisez un fichier séparé pour les secrets :
+# secrets.properties
+# application-dev.properties
